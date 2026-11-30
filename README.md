@@ -230,9 +230,9 @@ TaskFlow will be developed incrementally, prioritising core functionality before
 
 - [ ] **Phase 3 – Project & Task Management**
   - [x] Implement project management.
-  - [ ] Implement task creation and assignment.
-  - [ ] Implement priorities and statuses.
-  - [ ] Add task comments and labels.
+  - [x] Implement task creation and assignment.
+  - [x] Implement priorities and statuses.
+  - [x] Add task comments and labels.
 
 - [ ] **Phase 4 – Workflow & Collaboration**
   - [ ] Develop Kanban boards.
