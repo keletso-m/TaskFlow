@@ -8,9 +8,8 @@ namespace TaskFlow.API.Controllers;
 [ApiController]
 [Authorize]
 [Route("api/projects")]
-public class ProjectsController(IProjectService projects) : ControllerBase
+public class ProjectsController(IProjectService projects) : ApiControllerBase
 {
-    private Guid UserId => Guid.Parse(User.FindFirst("sub")!.Value);
 
     [HttpPost]
     public async Task<IActionResult> Create(CreateProjectRequest request)
@@ -43,12 +42,4 @@ public class ProjectsController(IProjectService projects) : ControllerBase
     [HttpDelete("{id:guid}/members/{memberUserId:guid}")]
     public async Task<IActionResult> RemoveMember(Guid id, Guid memberUserId) =>
         Map(await projects.RemoveMemberAsync(UserId, id, memberUserId), _ => NoContent());
-
-    private IActionResult Map<T>(ServiceResult<T> r, Func<T, IActionResult>? ok = null) => r.Status switch
-    {
-        ServiceStatus.Ok => ok is null ? Ok(r.Value) : ok(r.Value!),
-        ServiceStatus.NotFound => NotFound(new { error = r.Error }),
-        ServiceStatus.Forbidden => StatusCode(StatusCodes.Status403Forbidden, new { error = r.Error }),
-        _ => BadRequest(new { error = r.Error })
-    };
 }
