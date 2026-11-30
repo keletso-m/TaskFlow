@@ -50,9 +50,9 @@ internal class BoardService(AppDbContext db, IBoardNotifier notifier) : IBoardSe
         {
             task.Status = r.Status;
             task.UpdatedAt = DateTime.UtcNow;
-            task.Activities.Add(new TaskActivity
+            db.TaskActivities.Add(new TaskActivity
             {
-                ActorId = userId, Action = "StatusChanged",
+                TaskId = taskId, ActorId = userId, Action = "StatusChanged",
                 OldValue = oldStatus.ToString(), NewValue = r.Status.ToString()
             });
         }

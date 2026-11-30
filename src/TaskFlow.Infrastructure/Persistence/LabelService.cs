@@ -94,12 +94,12 @@ internal partial class LabelService(AppDbContext db) : ILabelService
         if (add && existing is null)
         {
             task.Labels.Add(label);
-            task.Activities.Add(new TaskActivity { ActorId = userId, Action = "LabelAdded", NewValue = label.Name });
+            db.TaskActivities.Add(new TaskActivity { TaskId = task.Id, ActorId = userId, Action = "LabelAdded", NewValue = label.Name });
         }
         else if (!add && existing is not null)
         {
             task.Labels.Remove(existing);
-            task.Activities.Add(new TaskActivity { ActorId = userId, Action = "LabelRemoved", OldValue = label.Name });
+            db.TaskActivities.Add(new TaskActivity { TaskId = task.Id, ActorId = userId, Action = "LabelRemoved", OldValue = label.Name });
         }
 
         await db.SaveChangesAsync();

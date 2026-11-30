@@ -65,7 +65,7 @@ internal class TaskService(AppDbContext db, IBoardNotifier notifier) : ITaskServ
             Position = (await db.Tasks.Where(t => t.ProjectId == projectId && t.Status == ProjectTaskStatus.Todo)
                 .MaxAsync(t => (double?)t.Position) ?? 0) + 1000
         };
-        task.Activities.Add(new TaskActivity { ActorId = userId, Action = "Created", NewValue = task.Title });
+        db.TaskActivities.Add(new TaskActivity { TaskId = task.Id, ActorId = userId, Action = "Created", NewValue = task.Title });
 
         db.Tasks.Add(task);
         await db.SaveChangesAsync();
@@ -117,7 +117,7 @@ internal class TaskService(AppDbContext db, IBoardNotifier notifier) : ITaskServ
         if (task is null) return Fail<TaskDto>(ServiceStatus.NotFound, "Task not found.");
 
         void Log(string action, string? from, string? to) =>
-            task.Activities.Add(new TaskActivity { ActorId = userId, Action = action, OldValue = from, NewValue = to });
+            db.TaskActivities.Add(new TaskActivity { TaskId = task.Id, ActorId = userId, Action = action, OldValue = from, NewValue = to });
 
         var title = r.Title.Trim();
         if (task.Title != title) { Log("TitleChanged", task.Title, title); task.Title = title; }
