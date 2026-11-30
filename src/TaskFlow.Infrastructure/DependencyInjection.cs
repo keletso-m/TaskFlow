@@ -31,6 +31,7 @@ public static class DependencyInjection
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IProjectService, ProjectService>();
         services.AddScoped<ITaskService, TaskService>();
+        services.AddScoped<IBoardService, BoardService>();
         services.AddScoped<ICommentService, CommentService>();
         services.AddScoped<ILabelService, LabelService>();
 
