@@ -243,6 +243,9 @@ namespace TaskFlow.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("ParentTaskId")
                         .HasColumnType("uuid");
 
+                    b.Property<double>("Position")
+                        .HasColumnType("double precision");
+
                     b.Property<string>("Priority")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -280,7 +283,7 @@ namespace TaskFlow.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("ReporterId");
 
-                    b.HasIndex("ProjectId", "Status");
+                    b.HasIndex("ProjectId", "Status", "Position");
 
                     b.ToTable("Tasks", (string)null);
                 });
