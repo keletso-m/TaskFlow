@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\TaskFlow.Core\TaskFlow.Core.csproj" />
     <ProjectReference Include="..\..\src\TaskFlow.Application\TaskFlow.Application.csproj" />
+    <ProjectReference Include="..\..\src\TaskFlow.Infrastructure\TaskFlow.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
