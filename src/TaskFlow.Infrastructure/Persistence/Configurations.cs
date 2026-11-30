@@ -52,7 +52,7 @@ internal class ProjectTaskConfig : IEntityTypeConfiguration<ProjectTask>
         b.HasMany(t => t.Labels).WithMany(l => l.Tasks)
             .UsingEntity(j => j.ToTable("TaskLabelAssignments"));
 
-        b.HasIndex(t => new { t.ProjectId, t.Status });
+        b.HasIndex(t => new { t.ProjectId, t.Status, t.Position });
         b.HasIndex(t => t.AssigneeId);
     }
 }

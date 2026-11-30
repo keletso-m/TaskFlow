@@ -18,6 +18,7 @@ public class ProjectTask : BaseEntity
     public Guid? AssigneeId { get; set; }
     public DateTime? DueDate { get; set; }
     public DateTime? UpdatedAt { get; set; }
+    public double Position { get; set; }
 
     public Guid? ParentTaskId { get; set; }
     public ProjectTask? ParentTask { get; set; }
