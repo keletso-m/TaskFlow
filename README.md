@@ -240,12 +240,12 @@ TaskFlow will be developed incrementally, prioritising core functionality before
   - [x] Add activity tracking.
   - [x] Implement real-time updates using SignalR.
 
-- [ ] **Phase 5 – Testing & Deployment**
-  - [ ] Write unit tests.
-  - [ ] Implement integration tests.
-  - [ ] Add structured logging and exception handling.
-  - [ ] Containerise the application with Docker.
-  - [ ] Configure GitHub Actions CI/CD.
+- [x] **Phase 5 – Testing & Deployment**
+  - [x] Write unit tests.
+  - [x] Implement integration tests.
+  - [x] Add structured logging and exception handling.
+  - [x] Containerise the application with Docker.
+  - [x] Configure GitHub Actions CI/CD.
   - [ ] Deploy the application.
 
 ---
