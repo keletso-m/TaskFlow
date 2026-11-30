@@ -216,13 +216,13 @@ dotnet run --project src/TaskFlow.API
 
 TaskFlow will be developed incrementally, prioritising core functionality before introducing more advanced features.
 
-- [ ] **Phase 1 – Foundation**
+- [x] **Phase 1 – Foundation**
   - [x] Initialise solution and project structure.
   - [x] Configure PostgreSQL and EF Core.
   - [x] Implement domain entities.
   - [x] Establish application architecture.
 
-- [ ] **Phase 2 – Authentication & Access**
+- [x] **Phase 2 – Authentication & Access**
   - [x] Implement user registration and login.
   - [x] Configure authentication.
   - [x] Implement role-based authorisation.
