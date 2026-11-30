@@ -228,17 +228,17 @@ TaskFlow will be developed incrementally, prioritising core functionality before
   - [x] Implement role-based authorisation.
   - [x] Establish project membership and permissions.
 
-- [ ] **Phase 3 – Project & Task Management**
+- [x] **Phase 3 – Project & Task Management**
   - [x] Implement project management.
   - [x] Implement task creation and assignment.
   - [x] Implement priorities and statuses.
   - [x] Add task comments and labels.
 
-- [ ] **Phase 4 – Workflow & Collaboration**
-  - [ ] Develop Kanban boards.
-  - [ ] Implement task filtering and searching.
-  - [ ] Add activity tracking.
-  - [ ] Implement real-time updates using SignalR.
+- [x] **Phase 4 – Workflow & Collaboration**
+  - [x] Develop Kanban boards.
+  - [x] Implement task filtering and searching.
+  - [x] Add activity tracking.
+  - [x] Implement real-time updates using SignalR.
 
 - [ ] **Phase 5 – Testing & Deployment**
   - [ ] Write unit tests.
