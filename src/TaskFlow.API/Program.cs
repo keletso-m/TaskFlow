@@ -78,6 +78,7 @@ app.UseExceptionHandler();
 app.Use(async (ctx, next) =>
 {
     var id = ctx.Request.Headers["X-Correlation-ID"].FirstOrDefault() ?? Guid.NewGuid().ToString("N");
+    ctx.Items["CorrelationId"] = id;
     ctx.Response.Headers["X-Correlation-ID"] = id;
     using (app.Logger.BeginScope(new Dictionary<string, object> { ["CorrelationId"] = id }))
         await next();
