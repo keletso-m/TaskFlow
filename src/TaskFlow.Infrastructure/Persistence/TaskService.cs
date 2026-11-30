@@ -7,7 +7,7 @@ using TaskFlow.Core.Enums;
 
 namespace TaskFlow.Infrastructure.Persistence;
 
-internal class TaskService(AppDbContext db) : ITaskService
+internal class TaskService(AppDbContext db, IBoardNotifier notifier) : ITaskService
 {
     private static readonly Expression<Func<ProjectTask, TaskDto>> ToDto = t => new TaskDto(
         t.Id, t.ProjectId, t.Title, t.Description, t.Type, t.Priority, t.Status,
@@ -61,12 +61,15 @@ internal class TaskService(AppDbContext db) : ITaskService
             ReporterId = userId,
             AssigneeId = r.AssigneeId,
             DueDate = r.DueDate?.ToUniversalTime(),
-            ParentTaskId = r.ParentTaskId
+            ParentTaskId = r.ParentTaskId,
+            Position = (await db.Tasks.Where(t => t.ProjectId == projectId && t.Status == ProjectTaskStatus.Todo)
+                .MaxAsync(t => (double?)t.Position) ?? 0) + 1000
         };
         task.Activities.Add(new TaskActivity { ActorId = userId, Action = "Created", NewValue = task.Title });
 
         db.Tasks.Add(task);
         await db.SaveChangesAsync();
+        await notifier.NotifyAsync(projectId, "TaskCreated", task.Id, userId);
         return await GetAsync(userId, projectId, task.Id);
     }
 
@@ -132,6 +135,7 @@ internal class TaskService(AppDbContext db) : ITaskService
         task.UpdatedAt = DateTime.UtcNow;
 
         await db.SaveChangesAsync();
+        await notifier.NotifyAsync(projectId, "TaskUpdated", taskId, userId);
         return await GetAsync(userId, projectId, taskId);
     }
 
@@ -150,6 +154,7 @@ internal class TaskService(AppDbContext db) : ITaskService
             return Fail<bool>(ServiceStatus.Forbidden, "Only admins or the reporter can delete a task.");
 
         await db.Tasks.Where(t => t.Id == taskId && t.ProjectId == projectId).ExecuteDeleteAsync();
+        await notifier.NotifyAsync(projectId, "TaskDeleted", taskId, userId);
         return ServiceResult<bool>.Ok(true);
     }
 
