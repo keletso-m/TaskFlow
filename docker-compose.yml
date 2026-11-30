@@ -10,5 +10,27 @@ services:
       - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taskflow -d taskflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    container_name: taskflow-api
+    profiles: ["full"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=taskflow;Username=taskflow;Password=taskflow_dev"
+      Jwt__Key: "${JWT_KEY:-local-dev-only-key-0123456789abcdef0123456789}"
+      Jwt__Issuer: TaskFlow
+      Jwt__Audience: TaskFlow.Clients
+      RUN_MIGRATIONS: "true"
+    ports:
+      - "8080:8080"
+
 volumes:
   pgdata:
