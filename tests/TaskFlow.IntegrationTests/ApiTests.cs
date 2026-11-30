@@ -207,4 +207,37 @@ public class ApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.Forbidden, (await lee.Client.DeleteAsync(url)).StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, (await owner.Client.DeleteAsync(url)).StatusCode);
     }
+
+    [Fact]
+    public async Task Task_Update_StatusChange_LogsActivity()
+    {
+        var owner = await factory.CreateUserAsync();
+        var pid = await CreateProjectAsync(owner.Client);
+        var tid = await CreateTaskAsync(owner.Client, pid, "Original");
+
+        var put = await owner.Client.PutAsJsonAsync($"/api/projects/{pid}/tasks/{tid}",
+            new { title = "Original", type = "Feature", priority = "High", status = "InProgress" });
+        Assert.True(put.IsSuccessStatusCode, await put.Content.ReadAsStringAsync());
+
+        var activity = await owner.Client.GetStringAsync($"/api/projects/{pid}/tasks/{tid}/activity");
+        Assert.Contains("StatusChanged", activity);
+        Assert.Contains("PriorityChanged", activity);
+    }
+
+    [Fact]
+    public async Task Label_Assign_AttachesLabel_AndLogsActivity()
+    {
+        var owner = await factory.CreateUserAsync();
+        var pid = await CreateProjectAsync(owner.Client);
+        var tid = await CreateTaskAsync(owner.Client, pid);
+
+        var created = await owner.Client.PostAsJsonAsync($"/api/projects/{pid}/labels", new { name = "backend" });
+        var lid = (await created.Content.ReadFromJsonAsync<IdDto>())!.Id;
+
+        var assign = await owner.Client.PutAsync($"/api/projects/{pid}/tasks/{tid}/labels/{lid}", null);
+        Assert.True(assign.IsSuccessStatusCode, await assign.Content.ReadAsStringAsync());
+
+        Assert.Contains("backend", await owner.Client.GetStringAsync($"/api/projects/{pid}/tasks/{tid}/labels"));
+        Assert.Contains("LabelAdded", await owner.Client.GetStringAsync($"/api/projects/{pid}/tasks/{tid}/activity"));
+    }
 }
